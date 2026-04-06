@@ -1,9 +1,9 @@
-import SuperAdminDashboard from './SuperAdminDashboard';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
     <div>
-      <SuperAdminDashboard />
+      <Dashboard />
     </div>
   );
 }
