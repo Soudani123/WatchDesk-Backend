@@ -1,46 +1,59 @@
-// src/components/IncidentsList.jsx
-export default function IncidentsList({ data, dark, card, border, text, subtext, severityColors, statusColors }) {
+import { severityColors, statusColors } from "../data/colors";
+
+export default function IncidentsList({ incidents, dark, colors }) {
   return (
-    <div style={{ background: card, border: `1px solid ${border}`, borderRadius: 12, padding: 20 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h3 style={{ fontSize: 15, fontWeight: 700, color: text }}>Incidents récents</h3>
+<div style={{
+  background: colors.card,
+  borderRadius: "16px",
+  border: `1px solid ${colors.border}`,
+  padding: "20px",
+  width: "100%",      // AJOUTER
+  height: "100%",     // GARDER
+  display: "flex",
+  flexDirection: "column"
+}}>
+      <h3 style={{ color: colors.text, marginBottom: 16, marginTop: 0 }}>Incidents récents</h3>
+      <div style={{ flex: 1 }}>
+        {incidents && incidents.slice(0, 4).map((incident, i) => {
+          const severity = severityColors[incident.severity] || severityColors.Moyenne;
+          const status = statusColors[incident.status] || statusColors["En cours"];
+          
+          return (
+            <div key={incident.id || i} style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "12px 0",
+              borderBottom: i < Math.min(incidents.length, 4) - 1 ? `1px solid ${colors.border}` : "none"
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1 }}>
+                <span style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: severity.text,
+                  display: "inline-block",
+                  flexShrink: 0
+                }}></span>
+                <div>
+                  <div style={{ fontWeight: "bold", color: colors.text }}>
+                    {incident.pc} - {incident.desc}
+                  </div>
+                  <div style={{ fontSize: 11, color: colors.subtext }}>{incident.time}</div>
+                </div>
+              </div>
+              <span style={{
+                fontSize: 11,
+                padding: "4px 10px",
+                borderRadius: "20px",
+                background: status.bg,
+                color: status.text,
+                flexShrink: 0
+              }}>{incident.status}</span>
+            </div>
+          );
+        })}
       </div>
-
-      {data.map(inc => (
-        <div key={inc.id} style={{
-          display: "flex",
-          gap: 10,
-          padding: "8px",
-          borderRadius: 8,
-          background: dark ? "#0F172A" : "#F8FAFC"
-        }}>
-          <span style={{
-            fontSize: 11,
-            padding: "3px 8px",
-            borderRadius: 6,
-            background: severityColors[inc.severity].bg,
-            color: severityColors[inc.severity].text
-          }}>
-            {inc.severity}
-          </span>
-
-          <span style={{ flex: 1, fontSize: 13, color: text }}>
-            {inc.pc} — {inc.desc}
-          </span>
-
-          <span style={{ fontSize: 12, color: subtext }}>{inc.time}</span>
-
-          <span style={{
-            fontSize: 11,
-            padding: "3px 8px",
-            borderRadius: 6,
-            background: statusColors[inc.status].bg,
-            color: statusColors[inc.status].text
-          }}>
-            {inc.status}
-          </span>
-        </div>
-      ))}
     </div>
   );
 }
