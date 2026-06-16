@@ -1,4 +1,12 @@
 package com.watchdesk.backend.repository;
 
-public interface ComputerRepository {
+import com.watchdesk.backend.model.Computer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+
+@Repository
+public interface ComputerRepository extends JpaRepository<Computer, Long> {
+    Optional<Computer> findByName(String name);
+    long countByStatus(String status);
 }
